@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio Paris — siswa RPL SMK Averroes Digital Islamic School & web developer." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>PARIS. | Portfolio — Web Developer</title>
+
+  <link rel="icon" type="image/x-icon" href="Screenshot 2026-08-27 124434.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Smooth scroll (opsional, ada fallback jika gagal dimuat) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="pl-top">
+      <span>PARIS. // Portfolio</span>
+      <span>[2026]</span>
+    </div>
+    <div class="pl-bottom">
+      <div class="pl-text">Loading experience<span class="blink">_</span></div>
+      <div class="pl-count" id="plCount">00</div>
+    </div>
+  </div>
+
+  <!-- ========== CURSOR ========== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"><span id="cursorLabel"></span></div>
+
+  <!-- scroll progress -->
+  <div class="progress" id="progress"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <a href="#home" class="logo">PARIS.</a>
+    <div class="header-time"><i></i>Indonesia · <span id="clock">00:00:00</span> WIB</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+      <span id="menuText">Menu</span>
+      <span class="burger"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- ========== FULLSCREEN MENU ========== -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-nav">
+      <span class="menu-label">Navigate</span>
+      <a href="#home"><small>01</small><b>Home</b><em>↗</em></a>
+      <a href="#about"><small>02</small><b>About</b><em>↗</em></a>
+      <a href="#skills"><small>03</small><b>Skills</b><em>↗</em></a>
+      <a href="#education"><small>04</small><b>Education</b><em>↗</em></a>
+      <a href="#projects"><small>05</small><b>Projects</b><em>↗</em></a>
+      <a href="#contact"><small>06</small><b>Contact</b><em>↗</em></a>
+    </nav>
+    <div class="menu-foot">
+      <div>
+        <a href="https://www.instagram.com/meshaal_alasytar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://github.com/meshaalparis-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ahmad-paris-392b99415/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <a href="mailto:emailkamu@gmail.com">emailnyaparis@gmail.com</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+      <canvas id="particles"></canvas>
+
+      <div class="hero-top rv" data-reveal>
+        <div><span class="pulse"></span>Siswa RPL &amp; Web Developer</div>
+        <span class="acid">[2026]</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title rvg" data-reveal>
+            <span class="ml"><span class="hi">Hi, I'm
+                <span class="pill photo-box"><img class="photo" src="" alt="Foto Paris" /></span>
+              </span></span>
+            <span class="ml"><span style="--d:.1s">Paris<em class="acid">.</em></span></span>
+            <span class="ml"><span class="serif-line" style="--d:.2s"><span id="scramble">web developer</span><span
+                  class="blink acid">_</span></span></span>
+          </h1>
+
+          <div class="hero-sub">
+            
+            <div class="hero-btns rv" data-reveal style="--d:.45s">
+              <span data-magnetic="0.25">
+                <a class="btn btn-acid" href="https://meshaalparis-dev.github.io/portofolio/" target="_blank"
+                  rel="noopener noreferrer"><i class="btn-fill"></i><span>Portofolio 1 ↗</span></a>
+              </span>
+              <span data-magnetic="0.25">
+                <a class="btn btn-outline" href="CV-Paris.pdf" download><i class="btn-fill"></i><span>Download CV ↓</span></a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right rv" data-reveal style="--d:.3s">
+          <div class="portrait-wrap">
+            <div class="tilt" id="tilt">
+              <div class="portrait photo-box">
+                <img class="photo" src="img/download.png" alt="Foto Paris" />
+                <div class="scanline"></div>
+                <div class="portrait-shade"></div>
+                <div class="portrait-meta">
+                  <div><b class="acid">PARIS // RPL</b><br />SMK Averroes</div>
+                  <div>ID: PRS_001</div>
+                </div>
+                <span class="corner c-tl"></span><span class="corner c-tr"></span>
+              </div>
+              <div class="glare" id="glare"></div>
+            </div>
+
+            <div class="tag floaty" style="top:8%;left:-40px;animation-delay:0s" data-hover><i>●</i>HTML</div>
+            <div class="tag floaty" style="top:28%;right:-32px;animation-delay:.6s" data-hover><i>●</i>CSS</div>
+            <div class="tag floaty" style="top:50%;left:-48px;animation-delay:1.2s" data-hover><i>●</i>JS</div>
+            <div class="tag floaty" style="top:68%;right:-40px;animation-delay:.3s" data-hover><i>●</i>PHP</div>
+            <div class="tag floaty" style="bottom:6%;left:-24px;animation-delay:.9s" data-hover><i>●</i>MySQL</div>
+            <div class="tag floaty" style="top:-2%;right:24px;animation-delay:1.5s" data-hover><i>●</i>Tailwind</div>
+            <div class="tag floaty" style="top:-2%;right:24px;animation-delay:1.5s" data-hover><i>●</i>Bootstrap</div>
+
+           
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom rv" data-reveal style="--d:.5s">
+        <div class="hero-stats">
+          <div><b>RPL</b><span>Development</span></div>
+          <div><b><span data-count="3" data-suffix="+">00</span></b><span>Years learning</span></div>
+        </div>
+        <a href="#about" class="scroll-hint">Scroll <i><u></u></i></a>
+      </div>
+    </section>
+
+    <!-- tech marquee -->
+    <div class="tech-marquee">
+      <div class="marquee" data-speed="40">
+        <div class="marquee-row big">
+          <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>PHP</span><span>MYSQL</span><span>TAILWIND CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section" id="about">
+      <div class="grid12">
+        <div class="col3 rv" data-reveal><div class="label"><b>// Tentang_saya_</b><span>01</span></div></div>
+        <div class="col9">
+          <p class="scroll-text" id="scrollText">Saya seorang siswa jurusan RPL di SMK Averroes Digital Islamic School yang sedang berusaha mempelajari coding dan menjadi developer profesional.</p>
+        </div>
+      </div>
+
+      <div class="grid12 about-body">
+        <div class="col3"></div>
+        <div class="col5 about-text">
+          <p class="rv" data-reveal>Saya selalu berusaha untuk terus belajar RPL agar menjadi lebih baik, sehingga suatu saat nanti bisa menjadi developer yang hebat. Saya juga senang belajar hal baru dan ingin terus berkembang.</p>
+          <p class="rv" data-reveal style="--d:.1s">Saat ini saya fokus mempelajari <b>HTML, CSS, JavaScript, PHP, MySQL</b>, serta berbagai teknologi web lainnya.</p>
+          <p class="rv" data-reveal style="--d:.2s">Saya juga telah membuat beberapa project website sederhana sebagai bukti proses belajar — seperti website toko online, website pendaftaran/login, dan lain-lain.</p>
+        </div>
+        <div class="col4 stats">
+          <div class="stat rv" data-reveal><b><span data-count="3" data-suffix="+">00</span></b><span>Years Learning</span></div>
+          <div class="stat rv" data-reveal style="--d:.08s"><b><span data-count="7">00</span></b><span>Projects Live</span></div>
+          <div class="stat rv" data-reveal style="--d:.16s"><b><span data-count="6">00</span></b><span>Technologies</span></div>
+          <div class="stat rv" data-reveal style="--d:.24s"><b><span data-count="100" data-suffix="%" data-pad="1">0</span></b><span>Semangat Belajar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="section" id="skills">
+      <div class="sec-head">
+        <div class="col3 rv" data-reveal><div class="label"><b>// Tech_stack_</b><span>02</span></div></div>
+        <div class="col9">
+          <h2 class="big-title rvg" data-reveal>
+            <span class="ml"><span>Keahlian</span></span>
+            <span class="ml"><span class="serif acid" style="--d:.12s">saya saat ini.</span></span>
+          </h2>
+          <p class="sec-desc rv" data-reveal style="--d:.25s">Beberapa teknologi dan tools yang sedang saya pelajari dan gunakan untuk membuat project digital.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill spot rv" data-reveal>
+          <i class="ghost">01</i>
+          <div class="skill-top"><span>// 01</span><span>FRONTEND</span></div>
+          <div class="skill-icon">&lt;/&gt;</div>
+          <h3>HTML</h3>
+          <p>Membuat struktur website yang rapi, semantik, dan mudah dikembangkan.</p>
+          <div class="skill-level"><div><span>Level</span><b>Advanced · 90%</b></div><div class="bar"><i style="width:90%"></i></div></div>
+        </div>
+        <div class="skill spot rv" data-reveal style="--d:.1s">
+          <i class="ghost">02</i>
+          <div class="skill-top"><span>// 02</span><span>FRONTEND</span></div>
+          <div class="skill-icon">#</div>
+          <h3>CSS</h3>
+          <p>Membuat tampilan website yang modern, responsif, dan menarik.</p>
+          <div class="skill-level"><div><span>Level</span><b>Advanced · 85%</b></div><div class="bar"><i style="width:85%"></i></div></div>
+        </div>
+        <div class="skill spot rv" data-reveal style="--d:.2s">
+          <i class="ghost">03</i>
+          <div class="skill-top"><span>// 03</span><span>PROGRAMMING</span></div>
+          <div class="skill-icon">JS</div>
+          <h3>JavaScript</h3>
+          <p>Membuat website menjadi lebih interaktif dengan berbagai fungsi dan animasi.</p>
+          <div class="skill-level"><div><span>Level</span><b>Intermediate · 70%</b></div><div class="bar"><i style="width:70%"></i></div></div>
+        </div>
+        <div class="skill spot rv" data-reveal>
+          <i class="ghost">04</i>
+          <div class="skill-top"><span>// 04</span><span>BACKEND</span></div>
+          <div class="skill-icon">PHP</div>
+          <h3>PHP</h3>
+          <p>Membuat sistem backend dan website yang terhubung dengan database.</p>
+          <div class="skill-level"><div><span>Level</span><b>Intermediate · 65%</b></div><div class="bar"><i style="width:65%"></i></div></div>
+        </div>
+        <div class="skill spot rv" data-reveal style="--d:.1s">
+          <i class="ghost">05</i>
+          <div class="skill-top"><span>// 05</span><span>DATABASE</span></div>
+          <div class="skill-icon">DB</div>
+          <h3>MySQL</h3>
+          <p>Mengelola database dan membuat sistem penyimpanan data untuk aplikasi web.</p>
+          <div class="skill-level"><div><span>Level</span><b>Intermediate · 65%</b></div><div class="bar"><i style="width:65%"></i></div></div>
+        </div>
+        <div class="skill spot rv" data-reveal style="--d:.2s">
+          <i class="ghost">06</i>
+          <div class="skill-top"><span>// 06</span><span>FRAMEWORK</span></div>
+          <div class="skill-icon">TW</div>
+          <h3>Tailwind CSS</h3>
+          <p>Membuat interface dengan utility class yang cepat dan fleksibel.</p>
+          <div class="skill-level"><div><span>Level</span><b>Intermediate · 60%</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- system strip -->
+    <div class="sys-strip">
+      <div class="marquee reverse" data-speed="45">
+        <div class="marquee-row">
+          <span>SYS.ID: PRS_001</span>
+          <span>SYS.TIME: <b class="sys-time">00:00:00</b></span>
+          <span>SYS.STATE: LEARNING</span>
+          <span>STATUS: OPEN TO COLLAB</span>
+          <span>NEVER STOP BUILDING</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== WHAT I BUILD ========== -->
+    <section class="section build">
+      <div class="sec-head">
+        <div class="col3 rv" data-reveal><div class="label"><b>// What_i_build_</b><span>03</span></div></div>
+        <div class="col9">
+          <h2 class="big-title rvg" data-reveal>
+            <span class="ml"><span>Yang bisa</span></span>
+            <span class="ml"><span class="serif acid" style="--d:.12s">saya buat.</span></span>
+          </h2>
+          <p class="sec-desc rv" data-reveal style="--d:.25s">Bukan sekadar kode — hasil nyata. Berikut jenis website yang sudah dan sedang saya pelajari untuk dibangun.</p>
+        </div>
+      </div>
+
+      <div class="build-grid">
+        <div class="services">
+          <div class="service rv" data-reveal>
+            <span class="acid">// 01</span>
+            <div>
+              <h3>Website Toko Online</h3>
+              <p>Katalog produk, keranjang belanja, dan halaman informasi — dibuat dari nol dengan tampilan yang bersih.</p>
+              <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            </div>
+          </div>
+          <div class="service rv" data-reveal style="--d:.1s">
+            <span class="acid">// 02</span>
+            <div>
+              <h3>Sistem Login &amp; Pendaftaran</h3>
+              <p>Form pendaftaran dan autentikasi pengguna yang terhubung langsung ke database.</p>
+              <div class="chips"><span>PHP</span><span>MySQL</span></div>
+            </div>
+          </div>
+          <div class="service rv" data-reveal style="--d:.2s">
+            <span class="acid">// 03</span>
+            <div>
+              <h3>Frontend Responsif</h3>
+              <p>Antarmuka yang nyaman dibuka di HP, tablet, maupun desktop dengan animasi yang halus.</p>
+              <div class="chips"><span>Tailwind</span><span>CSS</span><span>JS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-reveal style="--d:.15s">
+          <div class="terminal" id="terminal">
+            <div class="term-bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span>paris@smk:~</span></div>
+            <div class="term-body" id="termBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS (horizontal pinned gallery) ========== -->
+    <section class="projects" id="projects">
+      <div class="section-pad">
+        <div class="sec-head">
+          <div class="col3 rv" data-reveal><div class="label"><b>// Selected_work_</b><span>04</span></div></div>
+          <div class="col9">
+            <h2 class="big-title rvg" data-reveal>
+              <span class="ml"><span>Project</span></span>
+              <span class="ml"><span class="serif acid" style="--d:.12s">saya.</span></span>
+            </h2>
+            <p class="sec-desc rv" data-reveal style="--d:.25s">7 project yang sudah saya buat sebagai bukti proses belajar. Scroll untuk menjelajah — setiap kartu adalah preview live dari website aslinya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-outer" id="projOuter">
+        <div class="proj-sticky">
+          <div class="proj-meta">
+            <span>Scroll → explore</span>
+            <span class="proj-count"><b id="projIdx">01</b> / 07</span>
+          </div>
+          <div class="proj-track" id="projTrack"><!-- kartu dibuat otomatis dari script.js --></div>
+          <div class="proj-progress"><i id="projBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section class="section" id="education">
+      <div class="sec-head">
+        <div class="col3 rv" data-reveal><div class="label"><b>// Career_log_</b><span>05</span></div></div>
+        <div class="col9">
+          <h2 class="big-title rvg" data-reveal>
+            <span class="ml"><span>Riwayat</span></span>
+            <span class="ml"><span class="serif acid" style="--d:.12s">pendidikan.</span></span>
+          </h2>
+          <p class="sec-desc rv" data-reveal style="--d:.25s">Perjalanan pendidikan dan proses belajar yang membentuk kemampuan saya di bidang teknologi dan desain.</p>
+        </div>
+      </div>
+
+      <div class="edu-list">
+        <article class="edu rv" data-reveal>
+          <span class="acid mono">// 01</span>
+          <div class="edu-year">2015 — 2020</div>
+          <div>
+            <span class="edu-type">PRIMARY SCHOOL</span>
+            <a href="https://www.instagram.com/sdi.miftahul_hikmah/reels/" target="_blank" rel="noopener noreferrer"><h3>SDI Miftahul Hikmah <i>↗</i></h3></a>
+            <p>Fondasi awal belajar — membaca, berhitung, dan membangun karakter serta disiplin.</p>
+          </div>
+        </article>
+        <article class="edu rv" data-reveal style="--d:.08s">
+          <span class="acid mono">// 02</span>
+          <div class="edu-year">2021 — 2023</div>
+          <div>
+            <span class="edu-type">JUNIOR HIGH SCHOOL</span>
+            <a href="https://ndmsurakarta.sch.id/" target="_blank" rel="noopener noreferrer"><h3>MTS NDM Surakarta <i>↗</i></h3></a>
+            <p>Memperluas wawasan dan mulai mengenal dunia komputer serta teknologi.</p>
+            <div class="chips"><span>LEARNING</span></div>
+          </div>
+        </article>
+        <article class="edu rv" data-reveal style="--d:.16s">
+          <span class="acid mono">// 03</span>
+          <div class="edu-year">2024 — 2028<span class="current"><span class="pulse"></span>Current</span></div>
+          <div>
+            <span class="edu-type">VOCATIONAL HIGH SCHOOL</span>
+            <a href="https://ppdb.averroesinsanmulia.com/" target="_blank" rel="noopener noreferrer"><h3>SMK Averroes <i>↗</i></h3></a>
+            <p>Terus mengembangkan kemampuan melalui project pribadi, latihan coding, desain, dan eksplorasi teknologi baru.</p>
+            <div class="chips"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>PHP</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== RESUME ========== -->
+    <section class="resume">
+      <div class="resume-grid">
+        <div>
+          <div class="rv" data-reveal><span class="mono resume-label">// Curriculum_vitae_</span></div>
+          <h2 class="resume-title rvg" data-reveal>
+            <span class="ml"><span>Get my</span></span>
+            <span class="ml"><span class="serif" style="--d:.12s">résumé.</span></span>
+          </h2>
+          <p class="rv resume-desc" data-reveal style="--d:.2s">Ringkasan perjalanan belajar, keahlian, dan project saya — siap diunduh dan dibagikan.</p>
+          <div class="chips dark rv" data-reveal style="--d:.28s"><span>PDF Format</span><span>Bahasa Indonesia</span><span>Updated 2026</span></div>
+          <div class="rv" data-reveal style="--d:.36s">
+            <a href="CV-Paris.pdf" download class="resume-btn">Download CV <span>↓</span></a>
+          </div>
+        </div>
+
+        <div class="rv" data-reveal style="--d:.2s">
+          <div class="doc">
+            <div class="scanline"></div>
+            <div class="doc-scan"><i class="blink"></i>Scanning...</div>
+            <div class="doc-file">CV-Paris.pdf</div>
+            <div class="doc-name">Paris.</div>
+            <div class="doc-role">Web Developer · Siswa RPL</div>
+            <div class="doc-based">Based in Indonesia</div>
+            <div class="doc-bars">
+              <div><div><span>HTML / CSS</span><b>90%</b></div><div class="bar"><i style="width:90%"></i></div></div>
+              <div><div><span>JavaScript</span><b>70%</b></div><div class="bar"><i style="width:70%"></i></div></div>
+              <div><div><span>PHP / MySQL</span><b>65%</b></div><div class="bar"><i style="width:65%"></i></div></div>
+              <div><div><span>Tailwind CSS</span><b>60%</b></div><div class="bar"><i style="width:60%"></i></div></div>
+            </div>
+            <div class="doc-foot"><span>PDF</span><span>Rev. 2026</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact">
+      <div class="contact-top rv" data-reveal>
+        <div class="label"><b>// Initiate_contact_</b><span>06</span></div>
+        <span class="mono muted">Terima kasih sudah berkunjung</span>
+      </div>
+
+      <h2 class="contact-title rvg" data-reveal>
+        <span class="ml"><span>Let's build</span></span>
+        <span class="ml"><span class="serif acid" style="--d:.12s">something real.</span></span>
+      </h2>
+
+      <div class="contact-grid">
+        <p class="rv contact-text" data-reveal style="--d:.2s">Jika kamu ingin berdiskusi tentang project, desain, website, atau ingin bekerja sama, silakan hubungi saya.</p>
+
+        <div class="rv contact-circle-wrap" data-reveal style="--d:.3s">
+          <span data-magnetic="0.35">
+            <a href="mailto:emailkamu@gmail.com" class="contact-circle" data-cursor="Mail">
+              <span class="ring-dash spin-slow"></span>
+              <span class="cc-text">Let's talk<b>↗</b></span>
+            </a>
+          </span>
+        </div>
+
+        <div class="rv contact-details" data-reveal style="--d:.4s">
+          <div><span>Email</span><b>emailkamu@gmail.com</b></div>
+          <div><span>Role</span><b>Web Developer &amp; Designer</b></div>
+          <div><span>Based in</span><b>Indonesia</b></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <p class="footer-quote">Web Developer &amp; Designer. Turning ideas into digital experiences.</p>
+      <div class="footer-col">
+        <span>Navigation</span>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span>Social</span>
+        <a href="https://www.instagram.com/meshaal_alasytar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://github.com/meshaalparis-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/ahmad-paris-392b99415/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="footer-col">
+        <span>Contact</span>
+        <a href="mailto:emailkamu@gmail.com">emailkamu@gmail.com</a>
+        <p>Indonesia</p>
+      </div>
+    </div>
+
+    <div class="footer-giant">Paris<em>.</em></div>
+
+    <div class="footer-bottom">
+      <span>© 2026 PARIS.</span>
+      <span>Portofolio by Paris.</span>
+      <button id="toTop">Back to top ↑</button>
+    </div>
+  </footer>
+
+  <!-- type="module" supaya ikut di-bundle saat build -->
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
