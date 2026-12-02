@@ -1,6 +1,3 @@
-/* =========================================================
-   PARIS. PORTFOLIO — script.js (vanilla JS, tanpa framework)
-========================================================= */
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -10,69 +7,67 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-/* =========================================================
-   DATA PROJECT — edit di sini untuk menambah / mengubah project
-========================================================= */
+
 const projects = [
   {
     title: "Portfolio Website",
     cat: "PORTFOLIO",
-    desc: "Website portofolio yang saya buat sendiri dari awal.",
+    desc: "Website untuk memperkenalkan diri, menampilkan kemampuan, dan mengumpulkan project yang pernah saya buat.",
     url: "https://meshaalparis-dev.github.io/portofolio/",
     tags: ["HTML", "CSS", "JS"],
-    g: ["#d4ff3a", "#9bd11c", "#2d4a00"],
+    g: ["#"],
   },
   {
     title: "SummitX",
     cat: "E-COMMERCE",
-    desc: "Website toko online dengan fitur produk, keranjang belanja, dan informasi tentang saya dan website.",
+    desc: "Website toko online untuk menampilkan produk dan mencoba alur keranjang belanja.",
     url: "https://meshaalparis-dev.github.io/simmitx/",
     tags: ["Produk", "Keranjang"],
-    g: ["#ff8a3d", "#e0452a", "#3a0d05"],
+    g: ["#"],
   },
   {
     title: "Finora",
     cat: "FINANCE TOOL",
-    desc: "Website untuk mencatat keuangan: tabungan, saldo, catatan pemasukan, pengeluaran, utang, tagihan, dll.",
+    desc: "Aplikasi pencatatan keuangan untuk mengelola pemasukan, pengeluaran, tabungan, dan tagihan.",
     url: "https://meshaalparis-dev.github.io/keuwangan/",
     tags: ["Dashboard", "Tracker"],
-    g: ["#4fd1ff", "#2b6fff", "#07133d"],
+    g: ["#"],
   },
   {
     title: "PulseFit",
     cat: "FITNESS",
-    desc: "Website yang digunakan untuk berolahraga dan memantau aktivitas.",
+    desc: "Website bertema fitness untuk menyusun jadwal latihan dan mencatat aktivitas olahraga.",
     url: "https://meshaalparis-dev.github.io/pulsefit/",
     tags: ["Fitness", "Web App"],
-    g: ["#c78bff", "#7a3cff", "#190543"],
+    g: ["#"],
   },
   {
     title: "Smile Day",
     cat: "COFFEE SHOP",
-    desc: "Website coffee shop yang modern dan hangat.",
+    desc: "Website coffee shop dengan informasi menu, suasana, dan tampilan yang terinspirasi dari kedai kopi.",
     url: "https://meshaalparis-dev.github.io/modern_smileday/#home",
     tags: ["Landing Page", "Café"],
-    g: ["#e9b57a", "#a8672f", "#2a1405"],
+    g: ["#"],
   },
   {
     title: "MR OU",
     cat: "STREETWEAR",
-    desc: "Website streetwear dengan tampilan e-commerce fashion premium.",
+    desc: "Website fashion untuk menampilkan koleksi pakaian dan perlengkapan outfit.",
     url: "https://meshaalparis-dev.github.io/premium-fashion-e-commerce-website/",
     tags: ["Fashion", "E-Commerce"],
-    g: ["#9a9a9a", "#4a4a4a", "#0a0a0a"],
+    g: ["#"],
   },
   {
     title: "Vitara",
     cat: "COSMETIC",
-    desc: "Website kosmetik dengan nuansa lembut dan elegan.",
-    url: "https://meshaalparis-dev.github.io/VITARA-Beauty-Website/",
+    desc: "Website bertema beauty untuk menampilkan produk kosmetik dengan gaya visual yang lembut.",
+    url: " https://meshaalparis-dev.github.io/vitara/",
     tags: ["Beauty", "Landing Page"],
-    g: ["#ffb3d1", "#e0568f", "#3d0b21"],
+    g: ["#"],
   },
 ];
 
-const heroWords = ["web developer", "UI builder", "RPL student", "problem solver", "fast learner"];
+const heroWords = ["web development", "RPL student", "learning by doing", "building websites"];
 
 const terminalLines = [
   { cmd: true, text: "whoami" },
@@ -80,24 +75,20 @@ const terminalLines = [
   { cmd: true, text: "cat stack.txt" },
   { cmd: false, text: "HTML · CSS · JavaScript · PHP · MySQL · Tailwind" },
   { cmd: true, text: "systemctl status learning" },
-  { cmd: false, text: "● learning.service - Never stop building" },
-  { cmd: false, text: "   Active: active (running) since 2024" },
+  { cmd: false, text: "● learning.service - Sedang berjalan" },
+  { cmd: false, text: "   Active: belajar dan mengerjakan project" },
   { cmd: true, text: "echo $GOAL" },
-  { cmd: false, text: "professional developer" },
+  { cmd: false, text: "terus belajar dan jadi lebih baik" },
 ];
 
-/* =========================================================
-   0. FOTO — fallback "P." jika file foto belum ada
-========================================================= */
+
 $$("img.photo").forEach((img) => {
   const fail = () => img.parentElement.classList.add("nophoto");
   img.addEventListener("error", fail);
   if (img.complete && img.naturalWidth === 0) fail();
 });
 
-/* =========================================================
-   1. SMOOTH SCROLL (Lenis via CDN, fallback ke scroll biasa)
-========================================================= */
+
 let lenis = null;
 if (window.Lenis && !reduceMotion) {
   lenis = new window.Lenis({ lerp: 0.09 });
@@ -135,9 +126,7 @@ $("#toTop").addEventListener("click", () => {
   else window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-/* =========================================================
-   2. PRELOADER
-========================================================= */
+
 lockScroll(true);
 window.scrollTo(0, 0);
 
@@ -164,9 +153,7 @@ function onReady() {
   initCounters();
 }
 
-/* =========================================================
-   3. REVEAL & COUNTER
-========================================================= */
+
 function initReveal() {
   const io = new IntersectionObserver(
     (entries) =>
@@ -204,9 +191,7 @@ function initCounters() {
   $$("[data-count]").forEach((el) => io.observe(el));
 }
 
-/* =========================================================
-   4. CURSOR KUSTOM (hanya perangkat dengan mouse)
-========================================================= */
+
 if (isFine) {
   document.documentElement.classList.add("has-cursor");
   const dot = $("#cursorDot");
@@ -235,9 +220,7 @@ if (isFine) {
   loop();
 }
 
-/* =========================================================
-   5. HEADER: jam, progress bar, menu fullscreen
-========================================================= */
+
 const clockEl = $("#clock");
 function tickClock() {
   const t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour12: false });
@@ -258,9 +241,7 @@ $("#menuBtn").addEventListener("click", () => setMenu(!menu.classList.contains("
 $$(".menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 window.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
-/* =========================================================
-   6. MARQUEE — gandakan isi agar looping mulus
-========================================================= */
+
 $$(".marquee").forEach((m) => {
   m.style.setProperty("--s", (m.dataset.speed || 30) + "s");
   const row = m.firstElementChild;
@@ -276,9 +257,7 @@ $$(".marquee").forEach((m) => {
 tickClock();
 setInterval(tickClock, 1000);
 
-/* =========================================================
-   7. HERO: partikel interaktif, scramble, tilt, magnetic
-========================================================= */
+
 (function particles() {
   const c = $("#particles");
   const ctx = c.getContext("2d");
@@ -404,7 +383,6 @@ $$("[data-magnetic]").forEach((el) => {
   el.addEventListener("mouseleave", () => (el.style.transform = ""));
 });
 
-/* spotlight kartu skill */
 $$(".spot").forEach((el) =>
   el.addEventListener("mousemove", (e) => {
     const r = el.getBoundingClientRect();
@@ -413,9 +391,7 @@ $$(".spot").forEach((el) =>
   }),
 );
 
-/* =========================================================
-   8. ABOUT: teks yang menyala saat di-scroll
-========================================================= */
+
 const scrollText = $("#scrollText");
 scrollText.innerHTML = scrollText.textContent
   .trim()
@@ -432,9 +408,7 @@ function updateScrollText() {
   words.forEach((w, i) => w.classList.toggle("on", i < n));
 }
 
-/* =========================================================
-   9. TERMINAL — efek mengetik
-========================================================= */
+
 (function terminal() {
   const box = $("#terminal");
   const body = $("#termBody");
@@ -478,9 +452,7 @@ function updateScrollText() {
   io.observe(box);
 })();
 
-/* =========================================================
-   10. PROJECTS — galeri horizontal + live preview
-========================================================= */
+
 const track = $("#projTrack");
 const outer = $("#projOuter");
 const projBar = $("#projBar");
@@ -515,7 +487,6 @@ track.innerHTML =
     <span>↗</span>
   </a>`;
 
-/* iframe dimuat hanya saat kartu mendekati layar */
 const liveIO = new IntersectionObserver(
   (entries) =>
     entries.forEach((e) => {
@@ -553,9 +524,7 @@ function updateProjects() {
   projIdx.textContent = String(i + 1).padStart(2, "0");
 }
 
-/* =========================================================
-   11. SCROLL HANDLER (satu untuk semua)
-========================================================= */
+
 const progress = $("#progress");
 let ticking = false;
 function onScroll() {
