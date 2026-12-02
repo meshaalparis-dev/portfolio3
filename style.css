@@ -1,7 +1,4 @@
-/* =========================================================
-   PARIS. PORTFOLIO — style.css
-   Tema: gelap + lime (acid), tipografi besar, gaya terminal
-========================================================= */
+
 
 :root {
   --ink: #0a0a0a;
@@ -91,7 +88,7 @@ body::after {
   border-radius: 8px;
 }
 
-/* ---------- helpers ---------- */
+
 .acid {
   color: var(--acid);
 }
@@ -331,9 +328,7 @@ body::after {
   color: #000;
 }
 
-/* =========================================================
-   PRELOADER
-========================================================= */
+
 .preloader {
   position: fixed;
   inset: 0;
@@ -377,9 +372,7 @@ body::after {
   font-variant-numeric: tabular-nums;
 }
 
-/* =========================================================
-   CURSOR
-========================================================= */
+
 .cursor-dot,
 .cursor-ring {
   display: none;
@@ -445,9 +438,7 @@ body::after {
   border-color: var(--acid);
 }
 
-/* =========================================================
-   HEADER + MENU
-========================================================= */
+
 .progress {
   position: fixed;
   left: 0;
@@ -624,9 +615,7 @@ body::after {
   text-decoration: underline;
 }
 
-/* =========================================================
-   BUTTONS
-========================================================= */
+
 [data-magnetic] {
   display: inline-block;
   transition: transform 0.3s ease-out;
@@ -679,9 +668,7 @@ body::after {
   color: #000;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
+
 .hero {
   position: relative;
   display: flex;
@@ -979,9 +966,7 @@ body::after {
   animation: floaty 2s ease-in-out infinite;
 }
 
-/* =========================================================
-   ABOUT
-========================================================= */
+
 .scroll-text {
   font-size: clamp(1.7rem, 4.2vw, 4rem);
   font-weight: 500;
@@ -1052,9 +1037,7 @@ body::after {
   color: rgba(0, 0, 0, 0.7);
 }
 
-/* =========================================================
-   SKILLS
-========================================================= */
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1190,9 +1173,7 @@ body::after {
   transform: scaleX(1);
 }
 
-/* =========================================================
-   BUILD (services + terminal)
-========================================================= */
+
 .build-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1311,9 +1292,7 @@ body::after {
   animation: blink 1s steps(1) infinite;
 }
 
-/* =========================================================
-   PROJECTS (horizontal gallery)
-========================================================= */
+
 .projects {
   padding-top: clamp(100px, 12vw, 160px);
 }
@@ -1555,9 +1534,7 @@ body::after {
   transform: scaleX(0);
 }
 
-/* =========================================================
-   EDUCATION
-========================================================= */
+
 .edu-list {
   margin-top: 64px;
 }
@@ -1636,9 +1613,7 @@ body::after {
   margin-top: 24px;
 }
 
-/* =========================================================
-   RESUME
-========================================================= */
+
 .resume {
   overflow: hidden;
   padding: clamp(100px, 10vw, 144px) var(--pad);
@@ -1790,9 +1765,7 @@ body::after {
   color: var(--mute);
 }
 
-/* =========================================================
-   CONTACT
-========================================================= */
+
 .contact {
   position: relative;
   overflow: hidden;
@@ -1897,9 +1870,7 @@ body::after {
   text-align: right;
 }
 
-/* =========================================================
-   FOOTER
-========================================================= */
+
 .footer {
   padding: 80px var(--pad) 24px;
   background: var(--paper);
@@ -1980,9 +1951,6 @@ body::after {
   color: var(--ink);
 }
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 @media (min-width: 640px) {
   .pill {
     display: block;
