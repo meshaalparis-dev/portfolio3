@@ -553,3 +553,134 @@ window.addEventListener("load", onResize);
 new ResizeObserver(onResize).observe(track);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
 onResize();
+
+/* ==========================================
+   PARIS. — SKILL ANALYTICS INTERACTION
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const dashboard = document.querySelector(".skill-analytics");
+
+    if (!dashboard) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // ======================================
+    // 1. COUNT UP ANIMATION
+    // ======================================
+
+    function animateNumber(element) {
+
+        const target = parseInt(element.textContent, 10);
+
+        if (isNaN(target)) return;
+
+        if (reducedMotion) return;
+
+        const duration = 1500;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const ease = 1 - Math.pow(1 - progress, 4);
+
+            const current = Math.floor(target * ease);
+
+            element.textContent =
+                current + (element.classList.contains("sa-value") ? "%" : "");
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            } else {
+                element.textContent =
+                    target + (element.classList.contains("sa-value") ? "%" : "");
+            }
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    // ======================================
+    // 2. DASHBOARD SCROLL REVEAL
+    // ======================================
+
+    function startDashboard() {
+
+        if (dashboard.classList.contains("sa-visible")) return;
+
+        dashboard.classList.add("sa-visible");
+
+        // Animate all graph percentages
+        dashboard.querySelectorAll(".sa-value").forEach((item, index) => {
+
+            setTimeout(() => {
+                animateNumber(item);
+            }, index * 100);
+
+        });
+
+        // Animate overall performance
+        const overall = dashboard.querySelector(".sa-score strong");
+
+        if (overall) {
+            animateNumber(overall);
+        }
+    }
+
+    if ("IntersectionObserver" in window && !reducedMotion) {
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    startDashboard();
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        observer.observe(dashboard);
+
+    } else {
+
+        startDashboard();
+
+    }
+
+    // ======================================
+    // 3. HOVER INTERACTION
+    // ======================================
+
+    const cards = dashboard.querySelectorAll(
+        ".sa-chart-card, .sa-summary, .sa-breakdown"
+    );
+
+    cards.forEach(card => {
+
+        card.addEventListener("mouseenter", () => {
+            card.classList.add("sa-hovered");
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.classList.remove("sa-hovered");
+        });
+
+    });
+
+});
+  
